@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import type { Session } from "./types";
 
 const COOKIE = "crystal_session";
@@ -48,4 +49,18 @@ export async function setSessionCookie(session: Session): Promise<void> {
 export async function clearSessionCookie(): Promise<void> {
   const jar = await cookies();
   jar.delete(COOKIE);
+}
+
+export async function requireManager(): Promise<Session> {
+  const session = await getSession();
+  if (!session) redirect("/login");
+  if (session.role !== "manager") redirect("/employee");
+  return session;
+}
+
+export async function requireEmployee(): Promise<Session> {
+  const session = await getSession();
+  if (!session) redirect("/login");
+  if (session.role !== "employee") redirect("/manager");
+  return session;
 }

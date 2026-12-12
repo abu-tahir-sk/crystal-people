@@ -35,8 +35,26 @@ const FOCUS_BY_DIM: Record<string, string[]> = {
 };
 
 function pick(list: string[], seed: number): string {
-  return list[Math.abs(seed) % list.length];
+  return list[Math.floor(Math.abs(seed)) % list.length];
 }
+
+/* A 3 is "the standard is met", so the next step is a stretch, not a deficit.
+   Keeping the two lists apart stops the draft from telling a solid month to
+   "reduce unplanned absences". */
+const STRETCH_BY_DIM: Record<string, string[]> = {
+  output: [
+    "taking one piece of work from brief to delivery on your own",
+    "the review step before work leaves your desk",
+  ],
+  attendance: [
+    "planning cover around known peak weeks",
+    "flagging clashes earlier so cover can be arranged",
+  ],
+  teamwork: [
+    "bringing other departments into the conversation earlier",
+    "coaching a newer colleague through a handover",
+  ],
+};
 
 const STRENGTH: Record<string, string[]> = {
   output: [
@@ -78,7 +96,10 @@ export function fallbackFeedback(input: {
   const strong = sorted[0];
   const weak = sorted[2];
   const avg = round1((input.scores.output + input.scores.attendance + input.scores.teamwork) / 3);
-  const focus = pick(FOCUS_BY_DIM[weak[0]], avg * 10 + weak[1]);
+  const focus =
+    weak[1] <= 2
+      ? pick(FOCUS_BY_DIM[weak[0]], avg * 10 + weak[1])
+      : pick(STRETCH_BY_DIM[weak[0]], avg * 10 + weak[1]);
   const last = input.previous[0];
 
   const opening =
@@ -103,7 +124,7 @@ export function fallbackFeedback(input: {
     avg >= 4
       ? "This is the standard to hold rather than the exception."
       : avg >= 3
-        ? `Next cycle, the single target is ${focus}.`
+        ? `Next cycle I want you to work on ${focus}.`
         : `I want a short written plan for ${focus}, agreed before the next review.`;
 
   const note = input.note?.trim() ? `You mentioned: ${input.note.trim().replace(/\.$/, "")}.` : "";

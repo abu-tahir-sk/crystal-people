@@ -493,7 +493,7 @@ on conflict (id) do nothing;
 
 insert into public.reviews (id, employee_id, period, output_quality, attendance, teamwork, comment, created_by, created_at) values
 ${reviewRows}
-on conflict (id) do nothing;
+on conflict (employee_id, period) do nothing;
 `;
 
 mkdirSync(join(root, "supabase"), { recursive: true });

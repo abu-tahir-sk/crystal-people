@@ -95,4 +95,4 @@ insert into public.reviews (id, employee_id, period, output_quality, attendance,
   ('73546691-4d50-4539-a2ae-3ea7fa6ccdf7', 'emp-20', '2026-09', 3, 4, 4, 'A steady month overall. You covered the early shift twice during the chemical storage audit week. Next month I want you to focus on the checking step before anything leaves your desk.', 'mgr-01', '2026-09-30T11:30:00.000Z'),
   ('bf945d0d-c73f-4b2f-a499-0c63bccc395d', 'emp-20', '2026-10', 3, 4, 3, 'A steady month overall. You covered the early shift twice during the evacuation drill week. Nothing went badly wrong, but nothing moved forward either. One target for next month: handing work over in a way others can pick up.', 'mgr-01', '2026-10-31T11:30:00.000Z'),
   ('06eea6f7-4874-4624-a7d9-960c9d6c03ca', 'emp-20', '2026-11', 3, 4, 3, 'A steady month overall. No unplanned leave during the PPE issue register push, which kept cover simple. The weakest area was handing work across, which stayed at the basic standard. One target for next month: asking peers for help earlier rather than later.', 'mgr-01', '2026-11-30T11:30:00.000Z')
-on conflict (id) do nothing;
+on conflict (employee_id, period) do nothing;

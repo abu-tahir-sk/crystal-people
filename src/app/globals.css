@@ -27,6 +27,12 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* The shell appears at 960px so a 1000px window still shows the sidebar. */
+  --breakpoint-desk: 60rem;
+  --breakpoint-split: 54rem;
+  /* Two-column layouts with a rail wait until there is honest room for both. */
+  --breakpoint-wide: 78rem;
 }
 
 @layer base {

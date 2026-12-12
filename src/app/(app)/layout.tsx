@@ -39,7 +39,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const cycleLabel = periodLabel(period);
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh bg-paper">
       <Sidebar
         role={session.role}
         name={name}
@@ -51,8 +51,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         live={usingSupabase}
       />
       <MobileNav role={session.role} cycleLabel={cycleLabel} />
-      <main className="desk:pl-[248px]">
-        <div className="mx-auto max-w-[1180px] px-5 py-7 sm:px-7 lg:px-10 lg:py-10">{children}</div>
+      <main className="desk:pl-[252px]">
+        <div className="mx-auto w-full max-w-[1200px] px-5 py-8 sm:px-8 lg:px-11 lg:py-11">{children}</div>
       </main>
     </div>
   );

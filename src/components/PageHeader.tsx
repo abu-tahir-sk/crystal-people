@@ -14,16 +14,21 @@ export function PageHeader({
   meta?: React.ReactNode;
 }) {
   return (
-    <header className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-line pb-6">
-      <div className="min-w-0">
-        <div className="kicker">{kicker}</div>
-        <h1 className="mt-2 font-serif text-[31px] leading-[1.05] tracking-[-0.01em] text-ink">{title}</h1>
-        {description && (
-          <p className="mt-2 max-w-[62ch] text-[12.5px] leading-relaxed text-muted">{description}</p>
-        )}
-        {meta && <div className="mt-3">{meta}</div>}
+    <header className="mb-8 border-b border-line pb-7">
+      <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-5">
+        <div className="min-w-0">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-7 bg-line-strong" />
+            <span className="kicker">{kicker}</span>
+          </div>
+          <h1 className="display mt-3">{title}</h1>
+          {description && (
+            <p className="mt-2.5 max-w-[64ch] text-[13px] leading-[1.65] text-muted">{description}</p>
+          )}
+        </div>
+        {actions && <div className={cn("flex shrink-0 flex-wrap items-center gap-2 pt-1")}>{actions}</div>}
       </div>
-      {actions && <div className={cn("flex shrink-0 items-center gap-2")}>{actions}</div>}
+      {meta && <div className="mt-5">{meta}</div>}
     </header>
   );
 }

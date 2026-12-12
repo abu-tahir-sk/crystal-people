@@ -9,12 +9,12 @@ import { Wordmark } from "./Wordmark";
 
 function Icon({ name }: { name: NavItem["icon"] }) {
   const common = {
-    width: 14,
-    height: 14,
+    width: 15,
+    height: 15,
     viewBox: "0 0 16 16",
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 1.3,
+    strokeWidth: 1.4,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
@@ -68,17 +68,19 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative flex h-[32px] items-center gap-2.5 rounded-[5px] pl-2.5 pr-2 text-[12.5px] transition-colors",
+        "group relative flex h-[34px] items-center gap-2.5 rounded-[6px] pl-3 pr-2.5 text-[12.5px] transition-colors",
         active
-          ? "bg-[#f6f2e7] font-medium text-ink"
-          : "text-ink-soft hover:bg-[#f0ebdf] hover:text-ink",
+          ? "bg-white/[0.065] font-medium text-[#f6f2e6]"
+          : "text-[#a9bdb1] hover:bg-white/[0.035] hover:text-[#ece8da]",
       )}
     >
-      <span className={cn("transition-opacity", active ? "opacity-90" : "opacity-55 group-hover:opacity-80")}>
+      {active && (
+        <span aria-hidden="true" className="absolute left-0 top-1/2 h-[15px] w-[2px] -translate-y-1/2 rounded-full bg-brass" />
+      )}
+      <span className={cn("transition-colors", active ? "text-brass" : "text-[#7f998c] group-hover:text-[#c2d3c7]")}>
         <Icon name={item.icon} />
       </span>
       <span className="truncate">{item.label}</span>
-      {active && <span aria-hidden="true" className="absolute right-2 h-1 w-1 rounded-full bg-pine" />}
     </Link>
   );
 }
@@ -105,71 +107,87 @@ export function Sidebar({ role, name, title, cycleLabel, filed, total, live }: N
     if (href === "/manager/reviews") return pathname.startsWith("/manager/review");
     return pathname === href || (href !== "/manager" && pathname.startsWith(`${href}/`));
   };
+  const pct = total ? Math.min(100, (filed / total) * 100) : 0;
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-line bg-rail/55 desk:flex">
-      <div className="px-5 pb-6 pt-6">
-        <Wordmark href={role === "manager" ? "/manager" : "/employee"} />
-      </div>
-
-      <div className="mx-5 mb-6 rounded-[7px] border border-line bg-surface/70 px-3 py-2.5">
-        <div className="flex items-baseline justify-between">
-          <span className="kicker text-[9px]">Cycle</span>
-          <span className="num text-[10px] text-muted">
-            {filed}/{total}
-          </span>
+    <aside className="grain fixed inset-y-0 left-0 z-30 hidden w-[252px] flex-col bg-rail desk:flex">
+      <div className="relative z-10 flex h-full flex-col">
+        <div className="flex items-center justify-between px-5 pb-5 pt-6">
+          <Wordmark href={role === "manager" ? "/manager" : "/employee"} tone="light" />
         </div>
-        <div className="mt-1 text-[12px] text-ink">{cycleLabel}</div>
-        <div className="mt-2 h-[2px] w-full overflow-hidden rounded-full bg-[#ded7c7]">
-          <div
-            className="h-full rounded-full bg-pine/80 transition-[width] duration-500"
-            style={{ width: `${total ? (filed / total) * 100 : 0}%` }}
-          />
-        </div>
-      </div>
 
-      <nav aria-label="Primary" className="flex flex-1 flex-col gap-0.5 px-3">
-        <div className="kicker px-2.5 pb-1.5 text-[9px] opacity-80">{role === "manager" ? "Workspace" : "Your record"}</div>
-        {primary.map((item) => (
-          <NavLink key={item.href} item={item} active={isActive(item.href)} />
-        ))}
-        <div className="kicker mt-5 px-2.5 pb-1.5 text-[9px] opacity-80">Reference</div>
-        {SHARED_NAV.map((item) => (
-          <NavLink key={item.href} item={item} active={isActive(item.href)} />
-        ))}
-      </nav>
-
-      <div className="border-t border-line/90 px-3 py-3">
-        <div className="mb-3 flex items-center gap-2 p-1">
-          <span
-            aria-hidden="true"
-            className="flex h-6 w-6 items-center justify-center rounded-[4px] bg-pine/10 font-mono text-[9px] font-medium text-pine"
-          >
-            {name
-              .split(" ")
-              .slice(0, 2)
-              .map((p) => p[0])
-              .join("")}
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-[12px] font-medium leading-tight text-ink">{name}</div>
-            <div className="truncate text-[10.5px] leading-tight text-muted">{title}</div>
+        <div className="mx-4 mb-6 rounded-[9px] border border-rail-line bg-white/[0.035] px-3.5 py-3">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#7f998c]">Current cycle</span>
+            <span className="num text-[10px] text-brass">
+              {filed}/{total}
+            </span>
+          </div>
+          <div className="mt-1.5 font-serif text-[19px] leading-none text-[#f2eee1]">{cycleLabel}</div>
+          <div className="mt-3 h-[3px] w-full overflow-hidden rounded-full bg-white/[0.09]">
+            <div
+              className="h-full rounded-full bg-brass/90 transition-[width] duration-500"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+          <div className="mt-2 flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.1em] text-[#7f998c]">
+            <span>{Math.round(pct)}% filed</span>
+            <span>{total - filed} open</span>
           </div>
         </div>
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="flex h-7 w-full items-center justify-between rounded-[4px] px-2 text-[11px] text-muted transition-colors hover:bg-[#f0ebdf] hover:text-ink"
-          >
-            <span>Sign out</span>
-            <span aria-hidden="true" className="font-mono text-[10px]">
-              →
+
+        <nav aria-label="Primary" className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3">
+          <div className="px-3 pb-1.5 font-mono text-[8.5px] uppercase tracking-[0.18em] text-[#6d8a7c]">
+            {role === "manager" ? "Workspace" : "Your record"}
+          </div>
+          {primary.map((item) => (
+            <NavLink key={item.href} item={item} active={isActive(item.href)} />
+          ))}
+          <div className="mt-5 px-3 pb-1.5 font-mono text-[8.5px] uppercase tracking-[0.18em] text-[#6d8a7c]">
+            Reference
+          </div>
+          {SHARED_NAV.map((item) => (
+            <NavLink key={item.href} item={item} active={isActive(item.href)} />
+          ))}
+        </nav>
+
+        <div className="mt-4 border-t border-rail-line px-3 pb-4 pt-3">
+          <div className="flex items-center gap-2.5 px-1.5 py-1">
+            <span
+              aria-hidden="true"
+              className="flex h-7 w-7 items-center justify-center rounded-[5px] border border-rail-line bg-white/[0.05] font-mono text-[9.5px] font-medium tracking-[0.04em] text-[#dcc79a]"
+            >
+              {name
+                .split(" ")
+                .slice(0, 2)
+                .map((p) => p[0])
+                .join("")}
             </span>
-          </button>
-        </form>
-        <div className="mt-2 flex items-center gap-1.5 px-2 text-[10px] text-muted/80">
-          <span aria-hidden="true" className={cn("h-[4px] w-[4px] rounded-full", live ? "bg-pine" : "bg-amber")} />
-          {live ? "Connected to Supabase" : "Local demo store"}
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[12px] font-medium leading-tight text-[#f0ece0]">{name}</div>
+              <div className="truncate text-[10.5px] leading-tight text-[#8aa294]">{title}</div>
+            </div>
+          </div>
+
+          <form action={signOut}>
+            <button
+              type="submit"
+              className="mt-2 flex h-7 w-full items-center justify-between rounded-[5px] px-1.5 text-[11px] text-[#8aa294] transition-colors hover:bg-white/[0.05] hover:text-[#ece8da]"
+            >
+              <span>Sign out</span>
+              <span aria-hidden="true" className="font-mono text-[10px]">
+                →
+              </span>
+            </button>
+          </form>
+
+          <div className="mt-2 flex items-center gap-1.5 px-1.5 text-[9.5px] text-[#6d8a7c]">
+            <span
+              aria-hidden="true"
+              className={cn("h-[4px] w-[4px] rounded-full", live ? "bg-[#9dc4a8]" : "bg-brass")}
+            />
+            {live ? "Connected to Supabase" : "Local demo store"}
+          </div>
         </div>
       </div>
     </aside>
@@ -179,13 +197,14 @@ export function Sidebar({ role, name, title, cycleLabel, filed, total, live }: N
 export function MobileNav({ role, cycleLabel }: { role: "manager" | "employee"; cycleLabel: string }) {
   const pathname = usePathname();
   const items = [...useNav(role), ...SHARED_NAV];
-  const isActive = (href: string) => pathname === href || (href !== "/manager" && href !== "/employee" && pathname.startsWith(`${href}/`));
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/manager" && href !== "/employee" && pathname.startsWith(`${href}/`));
 
   return (
     <div className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur desk:hidden">
       <div className="flex items-center justify-between px-5 py-3">
         <Wordmark href={role === "manager" ? "/manager" : "/employee"} compact />
-        <span className="kicker text-[9px]">{cycleLabel}</span>
+        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">{cycleLabel}</span>
       </div>
       <nav aria-label="Primary" className="-mt-1 flex gap-1 overflow-x-auto px-4 pb-2">
         {items.map((item) => (
@@ -193,8 +212,8 @@ export function MobileNav({ role, cycleLabel }: { role: "manager" | "employee"; 
             key={item.href}
             href={item.href}
             className={cn(
-              "whitespace-nowrap rounded-[4px] px-2.5 py-1.5 text-[11.5px]",
-              isActive(item.href) ? "bg-[#f6f2e7] font-medium text-ink" : "text-muted",
+              "whitespace-nowrap rounded-[5px] px-2.5 py-1.5 text-[11.5px] transition-colors",
+              isActive(item.href) ? "bg-pine-soft font-medium text-pine" : "text-muted hover:text-ink",
             )}
           >
             {item.label}

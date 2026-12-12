@@ -16,12 +16,16 @@ export function SectionTitle({
 }) {
   return (
     <div className={cn("flex items-center justify-between gap-4", className)}>
-      <h2 className="text-[13px] font-medium tracking-[-0.005em] text-ink">{children}</h2>
+      <h2 className="section-title">{children}</h2>
       {action}
     </div>
   );
 }
 
+/**
+ * A cell in a stat strip. The number is the loudest thing; the label sits above
+ * it in mono so the eye can skip the strip and still land on the figures.
+ */
 export function Stat({
   label,
   value,
@@ -38,22 +42,33 @@ export function Stat({
   const color =
     tone === "pine" ? "text-pine" : tone === "amber" ? "text-amber" : tone === "rust" ? "text-rust" : "text-ink";
   return (
-    <div className="px-5 py-4">
-      <div className="kicker">{label}</div>
-      <div className="mt-2 flex items-baseline gap-1.5">
-        <span className={cn("num text-[24px] leading-none", color)}>{value}</span>
-        {suffix && <span className="num text-[11px] text-muted">{suffix}</span>}
+    <div className="px-5 py-[18px]">
+      <div className="flex items-center gap-2">
+        <span className="kicker text-[9.5px]">{label}</span>
       </div>
-      {sub && <div className="mt-2 text-[11.5px] leading-snug text-muted">{sub}</div>}
+      <div className="mt-2.5 flex items-baseline gap-1.5">
+        <span className={cn("num text-[27px] font-normal leading-none tracking-[-0.03em]", color)}>{value}</span>
+        {suffix && <span className="text-[11.5px] text-muted">{suffix}</span>}
+      </div>
+      {sub && <div className="mt-2.5 text-[11.5px] leading-snug text-muted">{sub}</div>}
     </div>
   );
 }
 
-export function Progress({ value, tone = "pine" }: { value: number; tone?: "pine" | "ink" }) {
+export function Progress({
+  value,
+  tone = "pine",
+  height = 3,
+}: {
+  value: number;
+  tone?: "pine" | "ink" | "brass";
+  height?: number;
+}) {
+  const fill = tone === "pine" ? "bg-pine" : tone === "brass" ? "bg-brass" : "bg-ink";
   return (
-    <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#ddd6c7]">
+    <div className="w-full overflow-hidden rounded-full bg-[#dcd5c4]" style={{ height }}>
       <div
-        className={cn("h-full rounded-full transition-[width] duration-500", tone === "pine" ? "bg-pine" : "bg-ink")}
+        className={cn("h-full rounded-full transition-[width] duration-500", fill)}
         style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
       />
     </div>
@@ -61,22 +76,41 @@ export function Progress({ value, tone = "pine" }: { value: number; tone?: "pine
 }
 
 export function StatusChip({ filed, below }: { filed: boolean; below?: boolean }) {
-  if (filed) return <span className="chip chip-pine">Filed</span>;
+  if (filed)
+    return (
+      <span className="chip chip-pine">
+        <span aria-hidden="true" className="h-[5px] w-[5px] rounded-full bg-pine" />
+        Filed
+      </span>
+    );
   if (below) return <span className="chip chip-rust">Watch</span>;
   return <span className="chip chip-amber">Pending</span>;
 }
 
 export function Delta({ value, suffix = "" }: { value: number | null; suffix?: string }) {
-  if (value === null) return <span className="num text-[11.5px] text-muted">—</span>;
+  if (value === null) return <span className="num text-[11.5px] text-muted/70">—</span>;
   if (Math.abs(value) < 0.05) return <span className="num text-[11.5px] text-muted">0.0{suffix}</span>;
   const up = value > 0;
   return (
     <span className={cn("num inline-flex items-center gap-0.5 text-[11.5px]", up ? "text-pine" : "text-rust")}>
-      <span aria-hidden="true">{up ? "↑" : "↓"}</span>
+      <span aria-hidden="true" className="text-[10px]">
+        {up ? "▲" : "▼"}
+      </span>
       {Math.abs(value).toFixed(1)}
       {suffix}
     </span>
   );
+}
+
+/** Dimension identity dots, reused wherever the three scores are shown. */
+export const DIM_TONE = {
+  output: { dot: "bg-graphite", text: "text-graphite" },
+  attendance: { dot: "bg-amber", text: "text-amber" },
+  teamwork: { dot: "bg-pine", text: "text-pine" },
+} as const;
+
+export function DimDot({ dim }: { dim: keyof typeof DIM_TONE }) {
+  return <span aria-hidden="true" className={cn("dot-dim", DIM_TONE[dim].dot)} />;
 }
 
 export function EmptyState({

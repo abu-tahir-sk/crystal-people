@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { MobileNav, Sidebar } from "@/components/Navigation";
 import { MANAGER } from "@/lib/directory";
 import { currentPeriod, periodLabel } from "@/lib/dates";
-import { getEmployee, getReview, getTeam, usingSupabase } from "@/lib/store";
+import { getEmployee, getReview, getTeam, supabaseLive } from "@/lib/store";
 import { getSession } from "@/lib/session";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -48,7 +48,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         cycleLabel={cycleLabel}
         filed={filed}
         total={total}
-        live={usingSupabase}
+        live={supabaseLive()}
       />
       <MobileNav role={session.role} cycleLabel={cycleLabel} />
       <main className="desk:pl-[252px]">

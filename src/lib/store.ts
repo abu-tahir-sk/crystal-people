@@ -6,13 +6,43 @@ import type { Employee, EmployeeCycle, Review } from "./types";
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
-/** True when both Supabase values are present. Surfaced in the sidebar. */
+/** True when both Supabase values are present. */
 export const usingSupabase = Boolean(SUPABASE_URL && SERVICE_KEY);
+
+if (Boolean(SUPABASE_URL) !== Boolean(SERVICE_KEY)) {
+  console.warn(
+    "[store] Only one of NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY is set. Using the demo store.",
+  );
+}
+
+/**
+ * Supabase is optional infrastructure: if a read fails (wrong key, missing
+ * schema, paused project) the app degrades to the demo store instead of
+ * taking every page down with a server-side exception. Writes still surface
+ * errors so nothing is reported as saved when it was not.
+ */
+let supabaseFailed = false;
+
+/** True while Supabase is configured and has not failed during this process. */
+export function supabaseLive(): boolean {
+  return usingSupabase && !supabaseFailed;
+}
+
+function degrade(scope: string, error: unknown): void {
+  const detail = error instanceof Error ? error.message : String(error);
+  if (!supabaseFailed) {
+    supabaseFailed = true;
+    console.error(
+      `[store] Supabase ${scope} request failed (${detail}). Falling back to the demo store for this server process.`,
+    );
+  }
+}
 
 let client: SupabaseClient | null = null;
 function db(): SupabaseClient {
   if (!client) {
-    client = createClient(SUPABASE_URL!, SERVICE_KEY!, {
+    if (!SUPABASE_URL || !SERVICE_KEY) throw new Error("Supabase is not configured");
+    client = createClient(SUPABASE_URL, SERVICE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
   }
@@ -69,52 +99,64 @@ function sortReviews(list: Review[]): Review[] {
 /* ── reads ────────────────────────────────────────────────────────────────── */
 
 export async function getEmployees(): Promise<Employee[]> {
-  if (usingSupabase) {
-    const { data, error } = await db()
-      .from("employees")
-      .select("id, name, email, title, department, joined_at, manager_id")
-      .order("name");
-    if (error) throw new Error(`Supabase employees: ${error.message}`);
-    return (data ?? []).map((row) => ({
-      id: row.id,
-      name: row.name,
-      email: row.email,
-      title: row.title,
-      department: row.department,
-      joinedAt: row.joined_at,
-      managerId: row.manager_id,
-    }));
+  if (supabaseLive()) {
+    try {
+      const { data, error } = await db()
+        .from("employees")
+        .select("id, name, email, title, department, joined_at, manager_id")
+        .order("name");
+      if (error) throw error;
+      return (data ?? []).map((row) => ({
+        id: row.id,
+        name: row.name,
+        email: row.email,
+        title: row.title,
+        department: row.department,
+        joinedAt: row.joined_at,
+        managerId: row.manager_id,
+      }));
+    } catch (error) {
+      degrade("employees", error);
+    }
   }
   return [...(demoData.employees as Employee[])].sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export async function getEmployee(id: string): Promise<Employee | null> {
-  if (usingSupabase) {
-    const { data, error } = await db().from("employees").select("*").eq("id", id).maybeSingle();
-    if (error) throw new Error(`Supabase employee: ${error.message}`);
-    if (!data) return null;
-    return {
-      id: data.id,
-      name: data.name,
-      email: data.email,
-      title: data.title,
-      department: data.department,
-      joinedAt: data.joined_at,
-      managerId: data.manager_id,
-    };
+  if (supabaseLive()) {
+    try {
+      const { data, error } = await db().from("employees").select("*").eq("id", id).maybeSingle();
+      if (error) throw error;
+      if (!data) return null;
+      return {
+        id: data.id,
+        name: data.name,
+        email: data.email,
+        title: data.title,
+        department: data.department,
+        joinedAt: data.joined_at,
+        managerId: data.manager_id,
+      };
+    } catch (error) {
+      degrade("employee", error);
+    }
   }
   return (demoData.employees as Employee[]).find((e) => e.id === id) ?? null;
 }
 
 export async function getAllReviews(): Promise<Review[]> {
-  if (usingSupabase) {
-    const { data, error } = await db()
-      .from("reviews")
-      .select("id, employee_id, period, output_quality, attendance, teamwork, comment, created_by, created_at")
-      .order("period", { ascending: false })
-      .limit(1000);
-    if (error) throw new Error(`Supabase reviews: ${error.message}`);
-    return sortReviews((data ?? []).map(toReview));
+  if (supabaseLive()) {
+    try {
+      const { data, error } = await db()
+        .from("reviews")
+        .select("id, employee_id, period, output_quality, attendance, teamwork, comment, created_by, created_at")
+        .order("period", { ascending: false })
+        .limit(1000);
+      if (error) throw error;
+      return sortReviews((data ?? []).map(toReview));
+    } catch (error) {
+      degrade("reviews", error);
+    }
   }
   return sortReviews(demo().reviews);
 }
@@ -125,15 +167,19 @@ export async function getReviewsFor(employeeId: string): Promise<Review[]> {
 }
 
 export async function getReview(employeeId: string, period: string): Promise<Review | null> {
-  if (usingSupabase) {
-    const { data, error } = await db()
-      .from("reviews")
-      .select("id, employee_id, period, output_quality, attendance, teamwork, comment, created_by, created_at")
-      .eq("employee_id", employeeId)
-      .eq("period", period)
-      .maybeSingle();
-    if (error) throw new Error(`Supabase review: ${error.message}`);
-    return data ? toReview(data as ReviewRow) : null;
+  if (supabaseLive()) {
+    try {
+      const { data, error } = await db()
+        .from("reviews")
+        .select("id, employee_id, period, output_quality, attendance, teamwork, comment, created_by, created_at")
+        .eq("employee_id", employeeId)
+        .eq("period", period)
+        .maybeSingle();
+      if (error) throw error;
+      return data ? toReview(data as ReviewRow) : null;
+    } catch (error) {
+      degrade("review", error);
+    }
   }
   return demo().reviews.find((r) => r.employeeId === employeeId && r.period === period) ?? null;
 }
@@ -190,7 +236,7 @@ export async function saveReview(input: {
     created_by: input.createdBy,
   };
 
-  if (usingSupabase) {
+  if (supabaseLive()) {
     const { data, error } = await db()
       .from("reviews")
       .upsert(payload, { onConflict: "employee_id,period" })

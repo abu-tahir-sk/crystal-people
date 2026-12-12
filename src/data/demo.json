@@ -1,0 +1,944 @@
+{
+  "generatedAt": "2026-12-12T13:12:43.276Z",
+  "manager": {
+    "id": "mgr-01",
+    "name": "Sabbir Ahmed",
+    "email": "manager@crystal.group",
+    "title": "Head of People Operations",
+    "role": "manager"
+  },
+  "employees": [
+    {
+      "id": "emp-01",
+      "name": "Nusrat Jahan",
+      "email": "nusrat.jahan@crystal.group",
+      "title": "Senior Merchandiser",
+      "department": "Merchandising",
+      "joinedAt": "2019-03-04"
+    },
+    {
+      "id": "emp-02",
+      "name": "Tanvir Ahmed",
+      "email": "tanvir.ahmed@crystal.group",
+      "title": "Production Planner",
+      "department": "Production",
+      "joinedAt": "2020-07-19"
+    },
+    {
+      "id": "emp-03",
+      "name": "Farhana Islam",
+      "email": "farhana.islam@crystal.group",
+      "title": "Quality Lead",
+      "department": "Quality",
+      "joinedAt": "2018-01-22"
+    },
+    {
+      "id": "emp-04",
+      "name": "Rafiq Hasan",
+      "email": "rafiq.hasan@crystal.group",
+      "title": "Line Supervisor",
+      "department": "Production",
+      "joinedAt": "2021-11-08"
+    },
+    {
+      "id": "emp-05",
+      "name": "Sadia Rahman",
+      "email": "sadia.rahman@crystal.group",
+      "title": "Fabric Sourcing Executive",
+      "department": "Merchandising",
+      "joinedAt": "2020-02-17"
+    },
+    {
+      "id": "emp-06",
+      "name": "Imran Chowdhury",
+      "email": "imran.chowdhury@crystal.group",
+      "title": "Costing Analyst",
+      "department": "Finance",
+      "joinedAt": "2019-09-02"
+    },
+    {
+      "id": "emp-07",
+      "name": "Ayesha Siddiqua",
+      "email": "ayesha.siddiqua@crystal.group",
+      "title": "HR Business Partner",
+      "department": "People",
+      "joinedAt": "2017-05-15"
+    },
+    {
+      "id": "emp-08",
+      "name": "Mahin Kabir",
+      "email": "mahin.kabir@crystal.group",
+      "title": "CAD Designer",
+      "department": "Design Studio",
+      "joinedAt": "2022-04-11"
+    },
+    {
+      "id": "emp-09",
+      "name": "Shirin Akter",
+      "email": "shirin.akter@crystal.group",
+      "title": "Compliance Officer",
+      "department": "Compliance",
+      "joinedAt": "2018-08-27"
+    },
+    {
+      "id": "emp-10",
+      "name": "Arif Mahmud",
+      "email": "arif.mahmud@crystal.group",
+      "title": "Logistics Coordinator",
+      "department": "Supply Chain",
+      "joinedAt": "2021-06-30"
+    },
+    {
+      "id": "emp-11",
+      "name": "Tasnim Hossain",
+      "email": "tasnim.hossain@crystal.group",
+      "title": "Assistant Merchandiser",
+      "department": "Merchandising",
+      "joinedAt": "2023-01-09"
+    },
+    {
+      "id": "emp-12",
+      "name": "Kamrul Bhuiyan",
+      "email": "kamrul.bhuiyan@crystal.group",
+      "title": "Maintenance Engineer",
+      "department": "Engineering",
+      "joinedAt": "2016-10-03"
+    },
+    {
+      "id": "emp-13",
+      "name": "Rubaiya Noor",
+      "email": "rubaiya.noor@crystal.group",
+      "title": "Social Media Executive",
+      "department": "Brand",
+      "joinedAt": "2022-09-12"
+    },
+    {
+      "id": "emp-14",
+      "name": "Shakil Islam",
+      "email": "shakil.islam@crystal.group",
+      "title": "Warehouse Supervisor",
+      "department": "Supply Chain",
+      "joinedAt": "2020-12-01"
+    },
+    {
+      "id": "emp-15",
+      "name": "Meherun Nesa",
+      "email": "meherun.nesa@crystal.group",
+      "title": "Payroll Officer",
+      "department": "Finance",
+      "joinedAt": "2019-07-08"
+    },
+    {
+      "id": "emp-16",
+      "name": "Zubair Rahman",
+      "email": "zubair.rahman@crystal.group",
+      "title": "Pattern Master",
+      "department": "Design Studio",
+      "joinedAt": "2015-03-16"
+    },
+    {
+      "id": "emp-17",
+      "name": "Priya Das",
+      "email": "priya.das@crystal.group",
+      "title": "Sample Room Coordinator",
+      "department": "Design Studio",
+      "joinedAt": "2021-02-23"
+    },
+    {
+      "id": "emp-18",
+      "name": "Hasibul Karim",
+      "email": "hasibul.karim@crystal.group",
+      "title": "IT Support Analyst",
+      "department": "Technology",
+      "joinedAt": "2022-08-01"
+    },
+    {
+      "id": "emp-19",
+      "name": "Anika Tabassum",
+      "email": "anika.tabassum@crystal.group",
+      "title": "Junior Merchandiser",
+      "department": "Merchandising",
+      "joinedAt": "2024-02-05"
+    },
+    {
+      "id": "emp-20",
+      "name": "Rezaul Karim",
+      "email": "rezaul.karim@crystal.group",
+      "title": "EHS Officer",
+      "department": "Compliance",
+      "joinedAt": "2020-01-13"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "f9507733-75bb-4fe2-a4bb-01f8b0c84b1a",
+      "employeeId": "emp-01",
+      "period": "2026-09",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "You carried more than usual this month. Spring 2027 knitwear buy landed without a single rework request. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "5f809f8d-af71-4cfe-a5d4-c51c5b8896ba",
+      "employeeId": "emp-01",
+      "period": "2026-10",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "A strong month. The H&M indent file was accurate first time, which saved the team two days. I would like you to write down how you did it so others can copy it.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "d205d7f7-6786-4b35-a929-78ccde8d6452",
+      "employeeId": "emp-01",
+      "period": "2026-11",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 5,
+      "comment": "This was one of your better months. You settled two cross-team questions on the fabric booking sheet without escalating. This is the standard to hold, not the exception.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "173a890b-eef7-40d6-aa64-d923462e4a41",
+      "employeeId": "emp-01",
+      "period": "2026-12",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 5,
+      "comment": "A strong month. Peers asked for you by name on the spring 2027 knitwear buy. This is the standard to hold, not the exception.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-08T11:30:00.000Z"
+    },
+    {
+      "id": "629f87ba-39a7-4a04-a071-f0e143f74c97",
+      "employeeId": "emp-02",
+      "period": "2026-09",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "A solid, if uneven, month. You kept the line 4 changeover plan on schedule and flagged the risk early. Nothing went badly wrong, but nothing moved forward either. Next month I want you to focus on asking peers for help earlier rather than later.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "19302fbc-2b9e-4d46-aea0-084af6053bbd",
+      "employeeId": "emp-02",
+      "period": "2026-10",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 3,
+      "comment": "A solid, if uneven, month. You covered the early shift twice during the weekly capacity sheet week. Nothing went badly wrong, but nothing moved forward either. Next month I want you to focus on asking peers for help earlier rather than later.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "9fbcc1c5-78b3-429a-af5a-817d284d72bf",
+      "employeeId": "emp-02",
+      "period": "2026-11",
+      "output": 4,
+      "attendance": 3,
+      "teamwork": 4,
+      "comment": "A solid, if uneven, month. Ramadan shift roster landed without a single rework request. Next month I want you to focus on start times and early notice when something changes.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "ce848b45-20d8-48c8-a37d-f44eebee1a29",
+      "employeeId": "emp-02",
+      "period": "2026-12",
+      "output": 4,
+      "attendance": 3,
+      "teamwork": 4,
+      "comment": "Broadly on track this month. You turned the line 4 changeover plan around ahead of the buyer's window. Next month I want you to focus on being on the floor for the morning briefing.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-09T11:30:00.000Z"
+    },
+    {
+      "id": "83814222-6068-40da-aed2-a1f44b80ab26",
+      "employeeId": "emp-03",
+      "period": "2026-09",
+      "output": 4,
+      "attendance": 5,
+      "teamwork": 5,
+      "comment": "This was one of your better months. You covered the early shift twice during the AQL inspection pack week. I would like you to write down how you did it so others can copy it.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "293d52eb-9948-4dbe-a0f9-0c2992c8e959",
+      "employeeId": "emp-03",
+      "period": "2026-10",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 5,
+      "comment": "You carried more than usual this month. You settled two cross-team questions on the buyer audit file without escalating. I would like you to write down how you did it so others can copy it.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "21752311-630d-4156-a41b-3009a42eb765",
+      "employeeId": "emp-03",
+      "period": "2026-11",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 5,
+      "comment": "This was one of your better months. The handover on the defect trend report was the smoothest it has been this year. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "8a21c7b4-a63a-467e-a0de-4fe4f8593077",
+      "employeeId": "emp-04",
+      "period": "2026-09",
+      "output": 3,
+      "attendance": 2,
+      "teamwork": 2,
+      "comment": "This month fell short of the standard we agreed. Peers are still working around you rather than with you on the line 2 output plan. We need a short written plan for settling cross-department questions before they reach me, agreed before the next cycle.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "4e7cc90c-7a0b-4631-af8a-1260c773187d",
+      "employeeId": "emp-04",
+      "period": "2026-10",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "A steady month overall. You were dependable on operator roster throughout the month. Nothing went badly wrong, but nothing moved forward either. One target for next month: settling cross-department questions before they reach me.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "34f9f1de-98e7-4746-a1bd-30336eb34a2b",
+      "employeeId": "emp-04",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "A solid, if uneven, month. You were dependable on downtime log throughout the month. The weakest area was handing work across, which stayed at the basic standard. Next month I want you to focus on asking peers for help earlier rather than later.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "62476727-43ff-4417-a2ca-b3cbf267b0e5",
+      "employeeId": "emp-04",
+      "period": "2026-12",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "A steady month overall. You covered the early shift twice during the line 2 output plan week. One target for next month: the accuracy of the numbers in your reports.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-06T11:30:00.000Z"
+    },
+    {
+      "id": "c80ac891-e44a-46d5-ad78-f82e5cdcb837",
+      "employeeId": "emp-05",
+      "period": "2026-09",
+      "output": 4,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "A solid, if uneven, month. You turned the denim sourcing shortlist around ahead of the buyer's window. Nothing went badly wrong, but nothing moved forward either. Next month I want you to focus on settling cross-department questions before they reach me.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "5008775b-7d7d-48ee-af04-6b1f507fdc46",
+      "employeeId": "emp-05",
+      "period": "2026-10",
+      "output": 4,
+      "attendance": 3,
+      "teamwork": 2,
+      "comment": "A solid, if uneven, month. You turned the mill price comparison around ahead of the buyer's window. Handoffs to Merchandising still come through you instead of being settled directly. Next month I want you to focus on settling cross-department questions before they reach me.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "1769f2af-958a-4f3c-ae56-5a318f30dc8f",
+      "employeeId": "emp-05",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 2,
+      "teamwork": 2,
+      "comment": "This month fell short of the standard we agreed. Handoffs to Merchandising still come through you instead of being settled directly. We need a short written plan for handing work over in a way others can pick up, agreed before the next cycle.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "7433e1ec-59e8-42b1-a5dd-a94294766068",
+      "employeeId": "emp-05",
+      "period": "2026-12",
+      "output": 2,
+      "attendance": 3,
+      "teamwork": 2,
+      "comment": "Excellent month, honestly one of your best. Really happy with everything you delivered and the way you handled the mills. Great job all round.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-10T11:30:00.000Z"
+    },
+    {
+      "id": "8ff53c5d-0799-4b34-a73c-d19b858bfe78",
+      "employeeId": "emp-06",
+      "period": "2026-09",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 3,
+      "comment": "A solid, if uneven, month. You picked up two extra shifts around the costing sheet for the new buyer without being asked. Nothing went badly wrong, but nothing moved forward either. One target for next month: handing work over in a way others can pick up.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "42463e2c-8c02-4cb0-a47c-b0994d743e88",
+      "employeeId": "emp-06",
+      "period": "2026-10",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 3,
+      "comment": "A steady month overall. You picked up two extra shifts around the margin review without being asked. The weakest area was handing work across, which stayed at the basic standard. One target for next month: settling cross-department questions before they reach me.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "c1542e88-eb57-45b5-a044-0e25991b4c4a",
+      "employeeId": "emp-06",
+      "period": "2026-11",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "You carried more than usual this month. The freight adjustment was accurate first time, which saved the team two days. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "56574ede-c4d6-4196-a8a1-9921b85e405a",
+      "employeeId": "emp-07",
+      "period": "2026-09",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 5,
+      "comment": "You carried more than usual this month. Peers asked for you by name on the annual appraisal calendar. This is the standard to hold, not the exception.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "d80e0f18-41fe-4c23-a581-fbe058c00514",
+      "employeeId": "emp-07",
+      "period": "2026-10",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 5,
+      "comment": "This was one of your better months. Two people leaned on you during the two grievance cases and you absorbed it. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "1d1f74d3-52cb-4c8f-a877-2b8f6002295e",
+      "employeeId": "emp-07",
+      "period": "2026-11",
+      "output": 4,
+      "attendance": 5,
+      "teamwork": 5,
+      "comment": "You carried more than usual this month. You covered the early shift twice during the onboarding pack week. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "68977e50-3086-4c5a-a5f8-c582317c7e5a",
+      "employeeId": "emp-07",
+      "period": "2026-12",
+      "output": 4,
+      "attendance": 5,
+      "teamwork": 5,
+      "comment": "This was one of your better months. No unplanned leave during the annual appraisal calendar push, which kept cover simple. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-07T11:30:00.000Z"
+    },
+    {
+      "id": "e527b507-d943-433f-a99f-725b7182af9d",
+      "employeeId": "emp-08",
+      "period": "2026-09",
+      "output": 4,
+      "attendance": 3,
+      "teamwork": 1,
+      "comment": "This month fell short of the standard we agreed. You turned the resort collection CADs around ahead of the buyer's window. Peers are still working around you rather than with you on the resort collection CADs. We need a short written plan for asking peers for help earlier rather than later, agreed before the next cycle.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "b6af431f-7dc3-4b83-a74a-dd0fb59523c4",
+      "employeeId": "emp-08",
+      "period": "2026-10",
+      "output": 4,
+      "attendance": 3,
+      "teamwork": 1,
+      "comment": "Honestly, a month to put behind us. Tech pack revisions landed without a single rework request. Two escalations around tech pack revisions could have been resolved at your level. I want to see handing work over in a way others can pick up addressed week by week, not at month end.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "84b89ce4-148f-4591-a517-a6bebf1ad60e",
+      "employeeId": "emp-08",
+      "period": "2026-11",
+      "output": 4,
+      "attendance": 2,
+      "teamwork": 1,
+      "comment": "A difficult month. The print repeats came in on time and held up in review. Two escalations around print repeats could have been resolved at your level. I want to see settling cross-department questions before they reach me addressed week by week, not at month end.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "3c04181f-4cd9-45b7-a0ca-1469dc1f9412",
+      "employeeId": "emp-09",
+      "period": "2026-09",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "This was one of your better months. BSCI audit file landed without a single rework request. I would like you to write down how you did it so others can copy it.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "3743758f-5496-4aab-a103-cef1f0c65e74",
+      "employeeId": "emp-09",
+      "period": "2026-10",
+      "output": 4,
+      "attendance": 5,
+      "teamwork": 4,
+      "comment": "You carried more than usual this month. You covered the early shift twice during the fire-safety walkthrough week. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "8db0fd3f-93c3-49c7-abfd-8469353ac2dd",
+      "employeeId": "emp-09",
+      "period": "2026-11",
+      "output": 5,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "You carried more than usual this month. The corrective action log came in on time and held up in review. This is the standard to hold, not the exception.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "634882d1-38c7-423e-afa3-f57a9b7981e1",
+      "employeeId": "emp-09",
+      "period": "2026-12",
+      "output": 5,
+      "attendance": 5,
+      "teamwork": 4,
+      "comment": "Missed two deadlines again and the corrective action log was three weeks late. The audit file still had the old fire certificate in it. Needs to be much tighter.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-10T11:30:00.000Z"
+    },
+    {
+      "id": "11e3ea50-34dc-4bd4-ab72-0214d9cb0a10",
+      "employeeId": "emp-10",
+      "period": "2026-09",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "Broadly on track this month. Dhaka–Chattogram dispatch schedule was handled without drama, which is what the role needs. The weakest area was handing work across, which stayed at the basic standard. One target for next month: asking peers for help earlier rather than later.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "56cfe142-3b2a-4acb-a6e4-27ae82978bef",
+      "employeeId": "emp-10",
+      "period": "2026-10",
+      "output": 3,
+      "attendance": 2,
+      "teamwork": 3,
+      "comment": "Honestly, a month to put behind us. We lost three days to unplanned absence, and cover fell on the same two people. I want to see being on the floor for the morning briefing addressed week by week, not at month end.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "c2ef9abf-7b24-42bf-a36a-0d8709cc1506",
+      "employeeId": "emp-10",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 2,
+      "comment": "Honestly, a month to put behind us. Handoffs to Supply Chain still come through you instead of being settled directly. We need a short written plan for settling cross-department questions before they reach me, agreed before the next cycle.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "75a85a75-ea12-4c28-add5-8ec631cb86b2",
+      "employeeId": "emp-11",
+      "period": "2026-09",
+      "output": 2,
+      "attendance": 2,
+      "teamwork": 2,
+      "comment": "This month fell short of the standard we agreed. Peers are still working around you rather than with you on the sample tracker. I want to see asking peers for help earlier rather than later addressed week by week, not at month end.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "2fa9f554-9933-45a5-afe9-35731a055dae",
+      "employeeId": "emp-11",
+      "period": "2026-10",
+      "output": 2,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "This month fell short of the standard we agreed. Lab-dip submissions needed two rounds of rework and slipped four days. We need a short written plan for the checking step before anything leaves your desk, agreed before the next cycle.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "2b97137c-dd89-4482-a116-d7c235fede77",
+      "employeeId": "emp-11",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "A steady month overall. Order status sheet was handled without drama, which is what the role needs. The weakest area was handing work across, which stayed at the basic standard. One target for next month: settling cross-department questions before they reach me.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "58547c47-76fa-467a-afc9-7d25515f15a5",
+      "employeeId": "emp-11",
+      "period": "2026-12",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 4,
+      "comment": "A solid, if uneven, month. Two people leaned on you during the sample tracker and you absorbed it. Nothing went badly wrong, but nothing moved forward either. One target for next month: start times and early notice when something changes.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-04T11:30:00.000Z"
+    },
+    {
+      "id": "cb3a4075-866e-4a4a-af75-8f187d30616c",
+      "employeeId": "emp-12",
+      "period": "2026-09",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "This was one of your better months. You turned the boiler service schedule around ahead of the buyer's window. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "c47a10ce-5a7d-422f-a3e8-f578cb6848ef",
+      "employeeId": "emp-12",
+      "period": "2026-10",
+      "output": 4,
+      "attendance": 3,
+      "teamwork": 4,
+      "comment": "A solid, if uneven, month. The spare-parts inventory came in on time and held up in review. Next month I want you to focus on being on the floor for the morning briefing.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "5ff32188-d74d-441f-a2c3-40d5ec895556",
+      "employeeId": "emp-12",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 2,
+      "teamwork": 3,
+      "comment": "This month fell short of the standard we agreed. We lost three days to unplanned absence, and cover fell on the same two people. I want to see keeping unplanned leave to a minimum addressed week by week, not at month end.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "80a75b68-0ffc-4224-aa2b-c202515fc62b",
+      "employeeId": "emp-13",
+      "period": "2026-09",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 3,
+      "comment": "A steady month overall. You picked up two extra shifts around the campaign calendar without being asked. Nothing went badly wrong, but nothing moved forward either. Next month I want you to focus on handing work over in a way others can pick up.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "bcbff207-d3fc-4ce2-a054-5a46dffd85b8",
+      "employeeId": "emp-13",
+      "period": "2026-10",
+      "output": 3,
+      "attendance": 5,
+      "teamwork": 3,
+      "comment": "A solid, if uneven, month. You covered the early shift twice during the factory-story series week. Next month I want you to focus on handing work over in a way others can pick up.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "bb707ad5-c402-4f59-ad30-959f49a6589d",
+      "employeeId": "emp-13",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 3,
+      "comment": "A steady month overall. You covered the early shift twice during the October content plan week. Nothing went badly wrong, but nothing moved forward either. Next month I want you to focus on settling cross-department questions before they reach me.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "a7fedd1a-117c-4ee8-a703-c4dd46109bd5",
+      "employeeId": "emp-14",
+      "period": "2026-09",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "Broadly on track this month. Finished-goods count was handled without drama, which is what the role needs. The weakest area was handing work across, which stayed at the basic standard. Next month I want you to focus on settling cross-department questions before they reach me.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "0a081545-ba28-4e78-a92c-323ac28753d5",
+      "employeeId": "emp-14",
+      "period": "2026-10",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "A solid, if uneven, month. Loading bay rota was handled without drama, which is what the role needs. Nothing went badly wrong, but nothing moved forward either. Next month I want you to focus on handing work over in a way others can pick up.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "12781dc2-4cf9-47f8-a41d-bb7e4cbb77e4",
+      "employeeId": "emp-14",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 3,
+      "comment": "Broadly on track this month. You picked up two extra shifts around the stock reconciliation without being asked. The weakest area was handing work across, which stayed at the basic standard. One target for next month: settling cross-department questions before they reach me.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "71b9e680-7e94-4a81-ad1c-e4475c85ab88",
+      "employeeId": "emp-14",
+      "period": "2026-12",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 3,
+      "comment": "A steady month overall. You were present every day this month, including the early starts. Nothing went badly wrong, but nothing moved forward either. Next month I want you to focus on handing work over in a way others can pick up.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-06T11:30:00.000Z"
+    },
+    {
+      "id": "afc25862-756f-4c3c-a615-636bc202b64d",
+      "employeeId": "emp-15",
+      "period": "2026-09",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 5,
+      "comment": "This was one of your better months. The handover on the November payroll run was the smoothest it has been this year. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "a20f547c-978e-4ddc-a530-a26453d7d739",
+      "employeeId": "emp-15",
+      "period": "2026-10",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "A strong month. The overtime reconciliation came in on time and held up in review. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "54158cae-a29e-4436-a624-13b2def46484",
+      "employeeId": "emp-15",
+      "period": "2026-11",
+      "output": 4,
+      "attendance": 4,
+      "teamwork": 5,
+      "comment": "You carried more than usual this month. Two people leaned on you during the staff advance ledger and you absorbed it. Keep this level through the peak season.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "2278992b-d081-4344-a91a-85bb794cad6c",
+      "employeeId": "emp-16",
+      "period": "2026-09",
+      "output": 5,
+      "attendance": 4,
+      "teamwork": 5,
+      "comment": "A strong month. Jacket block revision landed without a single rework request. I would like you to write down how you did it so others can copy it.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "2087e423-3ae3-4693-aaae-9bc715b41b98",
+      "employeeId": "emp-16",
+      "period": "2026-10",
+      "output": 5,
+      "attendance": 3,
+      "teamwork": 5,
+      "comment": "You carried more than usual this month. Grading set landed without a single rework request. This is the standard to hold, not the exception.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "4bb51d53-b3d7-4b23-a920-c041f9b7c441",
+      "employeeId": "emp-16",
+      "period": "2026-11",
+      "output": 5,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "You carried more than usual this month. The fit sample corrections came in on time and held up in review. I would like you to write down how you did it so others can copy it.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "bc522161-86dc-44b7-a12f-fcd318d77dd3",
+      "employeeId": "emp-16",
+      "period": "2026-12",
+      "output": 5,
+      "attendance": 3,
+      "teamwork": 4,
+      "comment": "A strong month. The jacket block revision was accurate first time, which saved the team two days. I would like you to write down how you did it so others can copy it.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-08T11:30:00.000Z"
+    },
+    {
+      "id": "c3eb7a24-9440-4eb7-af48-f43f4eb0c08e",
+      "employeeId": "emp-17",
+      "period": "2026-09",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "Broadly on track this month. Sample room schedule was handled without drama, which is what the role needs. The weakest area was handing work across, which stayed at the basic standard. One target for next month: handing work over in a way others can pick up.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "51c8d801-9795-452b-aff0-84a952c3fc26",
+      "employeeId": "emp-17",
+      "period": "2026-10",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 4,
+      "comment": "Broadly on track this month. Two people leaned on you during the proto sample queue and you absorbed it. Nothing went badly wrong, but nothing moved forward either. Next month I want you to focus on keeping unplanned leave to a minimum.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "3eaed9de-9a49-45ff-a98a-d4837ccdb010",
+      "employeeId": "emp-17",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "Broadly on track this month. You were present every day this month, including the early starts. Next month I want you to focus on catching errors before they reach the buyer.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "c0b55b58-8d10-45d5-ad4e-a679c499b811",
+      "employeeId": "emp-18",
+      "period": "2026-09",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "A solid, if uneven, month. No unplanned leave during the helpdesk queue push, which kept cover simple. Next month I want you to focus on catching errors before they reach the buyer.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "b87dcc7c-6966-4b3a-af71-44bb97873a77",
+      "employeeId": "emp-18",
+      "period": "2026-10",
+      "output": 3,
+      "attendance": 5,
+      "teamwork": 4,
+      "comment": "A strong month. You covered the early shift twice during the network migration week. I would like you to write down how you did it so others can copy it.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "ec1fffd2-817f-4dec-a74b-3a92253d2b87",
+      "employeeId": "emp-18",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "A steady month overall. You picked up two extra shifts around the printer rollout without being asked. Next month I want you to focus on the checking step before anything leaves your desk.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "29469142-1320-4031-ab60-98341f6b01df",
+      "employeeId": "emp-18",
+      "period": "2026-12",
+      "output": 4,
+      "attendance": 5,
+      "teamwork": 4,
+      "comment": "A strong month. You were present every day this month, including the early starts. I would like you to write down how you did it so others can copy it.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-12-02T11:30:00.000Z"
+    },
+    {
+      "id": "52a39c5f-3bdd-46d6-ac0c-30f491b14452",
+      "employeeId": "emp-19",
+      "period": "2026-09",
+      "output": 2,
+      "attendance": 2,
+      "teamwork": 3,
+      "comment": "This month fell short of the standard we agreed. Late starts on four mornings pushed the line briefing back each time. We need a short written plan for start times and early notice when something changes, agreed before the next cycle.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "7b99a34c-565a-41a8-ae10-65751080da22",
+      "employeeId": "emp-19",
+      "period": "2026-10",
+      "output": 2,
+      "attendance": 3,
+      "teamwork": 3,
+      "comment": "This month fell short of the standard we agreed. The numbers in the price negotiation notes had to be rebuilt by someone else. I want to see the accuracy of the numbers in your reports addressed week by week, not at month end.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "f1605deb-0dd9-4407-a7c1-75851ab76787",
+      "employeeId": "emp-19",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 3,
+      "teamwork": 4,
+      "comment": "A solid, if uneven, month. The handover on the courier log was the smoothest it has been this year. The weakest area was punctuality, which stayed at the basic standard. One target for next month: being on the floor for the morning briefing.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    },
+    {
+      "id": "73546691-4d50-4539-a2ae-3ea7fa6ccdf7",
+      "employeeId": "emp-20",
+      "period": "2026-09",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 4,
+      "comment": "A steady month overall. You covered the early shift twice during the chemical storage audit week. Next month I want you to focus on the checking step before anything leaves your desk.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-09-30T11:30:00.000Z"
+    },
+    {
+      "id": "bf945d0d-c73f-4b2f-a499-0c63bccc395d",
+      "employeeId": "emp-20",
+      "period": "2026-10",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 3,
+      "comment": "A steady month overall. You covered the early shift twice during the evacuation drill week. Nothing went badly wrong, but nothing moved forward either. One target for next month: handing work over in a way others can pick up.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-10-31T11:30:00.000Z"
+    },
+    {
+      "id": "06eea6f7-4874-4624-a7d9-960c9d6c03ca",
+      "employeeId": "emp-20",
+      "period": "2026-11",
+      "output": 3,
+      "attendance": 4,
+      "teamwork": 3,
+      "comment": "A steady month overall. No unplanned leave during the PPE issue register push, which kept cover simple. The weakest area was handing work across, which stayed at the basic standard. One target for next month: asking peers for help earlier rather than later.",
+      "createdBy": "mgr-01",
+      "createdAt": "2026-11-30T11:30:00.000Z"
+    }
+  ]
+}

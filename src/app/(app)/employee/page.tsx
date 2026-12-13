@@ -49,7 +49,7 @@ export default async function EmployeePage() {
       />
 
       <div className="card mb-6 overflow-hidden">
-        <div className="grid grid-cols-2 gap-px bg-line md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px bg-line wide:grid-cols-4">
           <div className="bg-surface">
             <Stat
               label="Latest score"
@@ -77,6 +77,7 @@ export default async function EmployeePage() {
           <div className="bg-surface">
             <Stat
               label="Consistent strength"
+              kind="word"
               value={extremes.strongest ? DIM_LABEL[extremes.strongest.key].split(" ")[0] : "—"}
               sub={extremes.strongest ? `${extremes.strongest.value.toFixed(1)} average over three cycles` : "Not enough data"}
             />
@@ -84,6 +85,7 @@ export default async function EmployeePage() {
           <div className="bg-surface">
             <Stat
               label="Watch this"
+              kind="word"
               value={extremes.weakest ? DIM_LABEL[extremes.weakest.key].split(" ")[0] : "—"}
               tone={extremes.weakest && extremes.weakest.value < 3.2 ? "amber" : "default"}
               sub={extremes.weakest ? `${extremes.weakest.value.toFixed(1)} average over three cycles` : "Not enough data"}

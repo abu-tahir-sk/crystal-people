@@ -81,9 +81,6 @@ export function Timeline({
                         </span>
                       ))}
                     </div>
-                    <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.08em] text-muted/80">
-                      {shortDate(review.createdAt)}
-                    </span>
                   </div>
 
                   <p className="mt-3 border-l-2 border-line pl-3.5 font-serif text-[16px] leading-[1.6] text-ink-soft">
@@ -93,7 +90,7 @@ export function Timeline({
                   <div className="mt-2.5 flex items-center gap-2 text-[10px] text-muted/80">
                     <span>Reviewed by Sabbir Ahmed</span>
                     <span aria-hidden="true">·</span>
-                    <span>{periodLabel(period)}</span>
+                    <span className="num uppercase tracking-[0.06em]">{shortDate(review.createdAt)}</span>
                   </div>
                 </article>
               )}

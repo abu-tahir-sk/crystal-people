@@ -26,10 +26,103 @@ export interface AiResult<T> {
   meta: AiMeta;
 }
 
-export const aiConfigured = Boolean(process.env.AI_API_KEY?.trim());
+/**
+ * Live model access, with free anonymous endpoints as the default.
+ *
+ * With AI_API_KEY we call the configured OpenAI-compatible provider. Without a
+ * key we use two free services with complementary limits: Pollinations writes
+ * the best prose but allows one new reply every 45 seconds per IP, while
+ * apiaifree answers instantly with a 10,000-a-day allowance. Drafting and the
+ * summary go to Pollinations first for quality; the audit and snapshot
+ * questions go to apiaifree first for speed, so a draft and its audit do not
+ * compete for the same quota. OVHcloud's anonymous models are the last resort.
+ * Set AI_DISABLE=1 to force the local rules engine.
+ */
+interface Attempt {
+  baseUrl: string;
+  model: string;
+  label: string;
+  apiKey?: string;
+  timeoutMs: number;
+}
 
-const BASE_URL = (process.env.AI_BASE_URL?.trim() || "https://api.groq.com/openai/v1").replace(/\/+$/, "");
-const MODEL = process.env.AI_MODEL?.trim() || "llama-3.3-70b-versatile";
+const POLLINATIONS: Attempt = {
+  baseUrl: "https://text.pollinations.ai/openai",
+  model: "openai",
+  label: "pollinations/free",
+  timeoutMs: 45_000,
+};
+
+const APIAIFREE: Attempt = {
+  baseUrl: "https://api.apiaifree.com/v1",
+  model: "free-ai",
+  label: "free-ai/9b",
+  timeoutMs: 20_000,
+};
+
+const OVH: Attempt[] = [
+  {
+    baseUrl: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+    model: "Meta-Llama-3_3-70B-Instruct",
+    label: "llama-3.3-70b",
+    timeoutMs: 15_000,
+  },
+  {
+    baseUrl: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+    model: "DeepSeek-V4.1-Flash-1017",
+    label: "deepseek-v4.1-flash",
+    timeoutMs: 15_000,
+  },
+  {
+    baseUrl: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+    model: "Qwen3.8-27B",
+    label: "qwen3.8-27b",
+    timeoutMs: 15_000,
+  },
+];
+
+function configuredAttempts(): Attempt[] | null {
+  if (process.env.AI_DISABLE === "1") return [];
+
+  const apiKey = process.env.AI_API_KEY?.trim();
+  const customBase = process.env.AI_BASE_URL?.trim();
+  const customModel = process.env.AI_MODEL?.trim();
+
+  if (apiKey) {
+    return [
+      {
+        baseUrl: (customBase || "https://api.groq.com/openai/v1").replace(/\/+$/, ""),
+        model: customModel || "llama-3.3-70b-versatile",
+        label: customModel || "llama-3.3-70b-versatile",
+        apiKey,
+        timeoutMs: 25_000,
+      },
+    ];
+  }
+
+  if (customBase) {
+    const baseUrl = customBase.replace(/\/+$/, "");
+    return (customModel || "openai")
+      .split(",")
+      .map((model) => model.trim())
+      .filter(Boolean)
+      .map((model) => ({ baseUrl, model, label: model, timeoutMs: 40_000 }));
+  }
+
+  return null;
+}
+
+const configured = configuredAttempts();
+
+function attemptsFor(intent: AiIntent): Attempt[] {
+  if (configured) return configured;
+  const writing = intent === "feedback" || intent === "summary";
+  const primary = writing ? [POLLINATIONS, APIAIFREE] : [APIAIFREE, POLLINATIONS];
+  return [...primary, ...OVH];
+}
+
+/** A live model is always available unless AI_DISABLE=1. */
+export const aiConfigured = configured === null || configured.length > 0;
 
 type Scores = { output: number; attendance: number; teamwork: number };
 
@@ -42,18 +135,23 @@ export interface HistoryItem {
 
 /* ── transport ────────────────────────────────────────────────────────────── */
 
-async function complete(system: string, user: string, temperature: number): Promise<string> {
+async function callModel(
+  attempt: Attempt,
+  system: string,
+  user: string,
+  temperature: number,
+): Promise<Response> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 22_000);
+  const timer = setTimeout(() => controller.abort(), attempt.timeoutMs);
   try {
-    const response = await fetch(`${BASE_URL}/chat/completions`, {
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (attempt.apiKey) headers.Authorization = `Bearer ${attempt.apiKey}`;
+
+    return await fetch(`${attempt.baseUrl}/chat/completions`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.AI_API_KEY}`,
-      },
+      headers,
       body: JSON.stringify({
-        model: MODEL,
+        model: attempt.model,
         temperature,
         max_tokens: 700,
         response_format: { type: "json_object" },
@@ -64,19 +162,58 @@ async function complete(system: string, user: string, temperature: number): Prom
       }),
       signal: controller.signal,
     });
-    if (!response.ok) {
-      const detail = await response.text().catch(() => "");
-      throw new Error(`provider ${response.status}: ${detail.slice(0, 180)}`);
-    }
-    const payload = (await response.json()) as {
-      choices?: { message?: { content?: string } }[];
-    };
-    const content = payload.choices?.[0]?.message?.content;
-    if (!content?.trim()) throw new Error("provider returned an empty completion");
-    return content;
   } finally {
     clearTimeout(timer);
   }
+}
+
+interface Completion {
+  content: string;
+  model: string;
+}
+
+async function complete(
+  system: string,
+  user: string,
+  temperature: number,
+  intent: AiIntent,
+): Promise<Completion> {
+  const attempts = attemptsFor(intent);
+  if (!attempts.length) throw new Error("live model disabled");
+
+  const started = Date.now();
+  let lastError: Error = new Error("no provider configured");
+
+  for (const attempt of attempts) {
+    // Never let the fallback chain exceed a single request's patience.
+    if (Date.now() - started > 50_000) break;
+
+    let response: Response;
+    try {
+      response = await callModel(attempt, system, user, temperature);
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error("provider request failed");
+      continue;
+    }
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      lastError = new Error(`${attempt.label} ${response.status}: ${detail.slice(0, 160)}`);
+      continue;
+    }
+
+    const payload = (await response.json().catch(() => null)) as {
+      choices?: { message?: { content?: string } }[];
+    } | null;
+    const content = payload?.choices?.[0]?.message?.content;
+    if (!content?.trim()) {
+      lastError = new Error(`${attempt.label} returned an empty completion`);
+      continue;
+    }
+    return { content, model: attempt.label };
+  }
+
+  throw lastError;
 }
 
 function parseJson<T>(raw: string): T {
@@ -175,16 +312,17 @@ export async function draftFeedback(input: FeedbackInput): Promise<AiResult<Feed
         .filter(Boolean)
         .join("\n");
 
-      const raw = await complete(FEEDBACK_SYSTEM, user, 0.45);
-      const parsed = parseJson<{ comment?: string; focus?: string }>(raw);
+      const reply = await complete(FEEDBACK_SYSTEM, user, 0.45, "feedback");
+      const parsed = parseJson<{ comment?: string; focus?: string }>(reply.content);
       if (!parsed.comment?.trim()) throw new Error("empty comment");
       return remember(key, {
         data: { comment: clean(parsed.comment, 700), focus: clean(parsed.focus ?? "next cycle's priority", 60) },
-        meta: { provider: "live", model: MODEL, ms: Date.now() - started },
+        meta: { provider: "live", model: reply.model, ms: Date.now() - started },
       });
     } catch (error) {
+      console.warn("[ai] feedback fell back:", error instanceof Error ? error.message : error);
       const fallback = fallbackFeedback(input);
-      return remember(key, {
+      return {
         data: fallback,
         meta: {
           provider: "demo",
@@ -192,14 +330,14 @@ export async function draftFeedback(input: FeedbackInput): Promise<AiResult<Feed
           ms: Date.now() - started,
           note: error instanceof Error ? error.message : "provider unavailable",
         },
-      });
+      };
     }
   }
 
-  return remember(key, {
+  return {
     data: fallbackFeedback(input),
-    meta: { provider: "demo", model: "crystal-rules", ms: Date.now() - started, note: "no API key configured" },
-  });
+    meta: { provider: "demo", model: "crystal-rules", ms: Date.now() - started, note: "live model disabled" },
+  };
 }
 
 /* ── consistency audit ────────────────────────────────────────────────────── */
@@ -237,18 +375,19 @@ export async function auditConsistency(input: ConsistencyInput): Promise<AiResul
         `Comment: "${input.comment}"`,
       ].join("\n");
 
-      const raw = await complete(CONSISTENCY_SYSTEM, user, 0.1);
-      const parsed = parseJson<{ verdict?: string; message?: string; evidence?: string }>(raw);
+      const reply = await complete(CONSISTENCY_SYSTEM, user, 0.1, "consistency");
+      const parsed = parseJson<{ verdict?: string; message?: string; evidence?: string }>(reply.content);
       const verdict = ["aligned", "note", "conflict"].includes(parsed.verdict ?? "")
         ? (parsed.verdict as ConsistencyResult["verdict"])
         : "note";
       if (!parsed.message?.trim()) throw new Error("empty verdict");
       return remember(key, {
         data: { verdict, message: clean(parsed.message, 220), evidence: clean(parsed.evidence ?? "", 160) },
-        meta: { provider: "live", model: MODEL, ms: Date.now() - started },
+        meta: { provider: "live", model: reply.model, ms: Date.now() - started },
       });
     } catch (error) {
-      return remember(key, {
+      console.warn("[ai] consistency fell back:", error instanceof Error ? error.message : error);
+      return {
         data: fallbackConsistency(input),
         meta: {
           provider: "demo",
@@ -256,14 +395,14 @@ export async function auditConsistency(input: ConsistencyInput): Promise<AiResul
           ms: Date.now() - started,
           note: error instanceof Error ? error.message : "provider unavailable",
         },
-      });
+      };
     }
   }
 
-  return remember(key, {
+  return {
     data: fallbackConsistency(input),
-    meta: { provider: "demo", model: "crystal-rules", ms: Date.now() - started, note: "no API key configured" },
-  });
+    meta: { provider: "demo", model: "crystal-rules", ms: Date.now() - started, note: "live model disabled" },
+  };
 }
 
 /* ── three-month summary ──────────────────────────────────────────────────── */
@@ -307,13 +446,13 @@ export async function employeeSummary(input: SummaryInput): Promise<AiResult<Sum
         ),
       ].join("\n");
 
-      const raw = await complete(SUMMARY_SYSTEM, user, 0.35);
+      const reply = await complete(SUMMARY_SYSTEM, user, 0.35, "summary");
       const parsed = parseJson<{
         headline?: string;
         body?: string;
         trajectory?: string;
         actions?: unknown;
-      }>(raw);
+      }>(reply.content);
       if (!parsed.body?.trim()) throw new Error("empty summary");
       const actions = Array.isArray(parsed.actions)
         ? parsed.actions.filter((a): a is string => typeof a === "string").map((a) => clean(a, 180)).slice(0, 3)
@@ -327,10 +466,11 @@ export async function employeeSummary(input: SummaryInput): Promise<AiResult<Sum
             : "steady",
           actions: actions.length ? actions : fallbackSummary(input).actions,
         },
-        meta: { provider: "live", model: MODEL, ms: Date.now() - started },
+        meta: { provider: "live", model: reply.model, ms: Date.now() - started },
       });
     } catch (error) {
-      return remember(key, {
+      console.warn("[ai] summary fell back:", error instanceof Error ? error.message : error);
+      return {
         data: fallbackSummary(input),
         meta: {
           provider: "demo",
@@ -338,14 +478,14 @@ export async function employeeSummary(input: SummaryInput): Promise<AiResult<Sum
           ms: Date.now() - started,
           note: error instanceof Error ? error.message : "provider unavailable",
         },
-      });
+      };
     }
   }
 
-  return remember(key, {
+  return {
     data: fallbackSummary(input),
-    meta: { provider: "demo", model: "crystal-rules", ms: Date.now() - started, note: "no API key configured" },
-  });
+    meta: { provider: "demo", model: "crystal-rules", ms: Date.now() - started, note: "live model disabled" },
+  };
 }
 
 /* ── questions about the team ─────────────────────────────────────────────── */
@@ -377,8 +517,8 @@ export async function askTeam(
   if (aiConfigured) {
     try {
       const user = [`TEAM SNAPSHOT\n${JSON.stringify(snapshot)}`, "", `QUESTION: ${question}`].join("\n");
-      const raw = await complete(ASK_SYSTEM, user, 0.15);
-      const parsed = parseJson<{ answer?: string; employeeIds?: unknown; suggestedFollowUp?: string }>(raw);
+      const reply = await complete(ASK_SYSTEM, user, 0.15, "ask");
+      const parsed = parseJson<{ answer?: string; employeeIds?: unknown; suggestedFollowUp?: string }>(reply.content);
       if (!parsed.answer?.trim()) throw new Error("empty answer");
       const known = new Set(snapshot.employees.map((e) => e.id));
       const ids = Array.isArray(parsed.employeeIds)
@@ -390,10 +530,11 @@ export async function askTeam(
           employeeIds: ids,
           suggestedFollowUp: clean(parsed.suggestedFollowUp ?? "", 90),
         },
-        meta: { provider: "live", model: MODEL, ms: Date.now() - started },
+        meta: { provider: "live", model: reply.model, ms: Date.now() - started },
       });
     } catch (error) {
-      return remember(key, {
+      console.warn("[ai] ask fell back:", error instanceof Error ? error.message : error);
+      return {
         data: fallbackAsk(question, snapshot),
         meta: {
           provider: "demo",
@@ -401,12 +542,12 @@ export async function askTeam(
           ms: Date.now() - started,
           note: error instanceof Error ? error.message : "provider unavailable",
         },
-      });
+      };
     }
   }
 
-  return remember(key, {
+  return {
     data: fallbackAsk(question, snapshot),
-    meta: { provider: "demo", model: "crystal-rules", ms: Date.now() - started, note: "no API key configured" },
-  });
+    meta: { provider: "demo", model: "crystal-rules", ms: Date.now() - started, note: "live model disabled" },
+  };
 }

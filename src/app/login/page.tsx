@@ -25,7 +25,7 @@ export default async function LoginPage() {
         <svg
           aria-hidden="true"
           viewBox="0 0 400 400"
-          className="pointer-events-none absolute -bottom-28 -right-32 h-[520px] w-[520px] opacity-[0.17]"
+          className="pointer-events-none absolute -bottom-40 -right-40 h-[520px] w-[520px] opacity-[0.12]"
         >
           <g fill="none" stroke="#cfe0d2" strokeWidth="0.9">
             <path d="M200 32 352 120v168L200 376 48 288V120Z" />
@@ -40,8 +40,8 @@ export default async function LoginPage() {
           <span className="font-mono text-[8.5px] uppercase tracking-[0.18em] text-[#7f998c]">Internal</span>
         </div>
 
-        <div className="relative max-w-[27ch]">
-          <div className="mb-6 flex items-center gap-3 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#a3b8a9]">
+        <div className="relative max-w-[30ch]">
+          <div className="mb-6 flex items-center gap-3 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.2em] text-[#a3b8a9]">
             <span aria-hidden="true" className="h-px w-8 bg-[#4d6b5d]" />
             Performance cycle · FY 2026
           </div>
@@ -54,7 +54,7 @@ export default async function LoginPage() {
         </div>
 
         <div className="relative">
-          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[8px] border border-white/10 bg-white/[0.02]">
+          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[8px] border border-white/10 bg-rail/80 backdrop-blur">
             {[
               ["20", "People in the cycle"],
               ["3", "Dimensions scored"],

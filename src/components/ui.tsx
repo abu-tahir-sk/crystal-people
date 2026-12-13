@@ -32,12 +32,15 @@ export function Stat({
   suffix,
   sub,
   tone = "default",
+  kind = "number",
 }: {
   label: string;
   value: React.ReactNode;
   suffix?: string;
   sub?: React.ReactNode;
   tone?: "default" | "pine" | "amber" | "rust";
+  /** "word" renders a serif label (Teamwork, Attendance) instead of a numeral. */
+  kind?: "number" | "word";
 }) {
   const color =
     tone === "pine" ? "text-pine" : tone === "amber" ? "text-amber" : tone === "rust" ? "text-rust" : "text-ink";
@@ -47,7 +50,16 @@ export function Stat({
         <span className="kicker text-[9.5px]">{label}</span>
       </div>
       <div className="mt-2.5 flex items-baseline gap-1.5">
-        <span className={cn("num text-[27px] font-normal leading-none tracking-[-0.03em]", color)}>{value}</span>
+        <span
+          className={cn(
+            kind === "word"
+              ? "font-serif text-[23px] font-normal leading-[1.05] tracking-[-0.01em]"
+              : "num text-[27px] font-normal leading-none tracking-[-0.03em]",
+            color,
+          )}
+        >
+          {value}
+        </span>
         {suffix && <span className="text-[11.5px] text-muted">{suffix}</span>}
       </div>
       {sub && <div className="mt-2.5 text-[11.5px] leading-snug text-muted">{sub}</div>}

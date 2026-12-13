@@ -45,7 +45,7 @@ function ScoreControl({
     <div
       role="radiogroup"
       aria-label={label}
-      className="flex overflow-hidden rounded-[5px] border border-line-strong bg-surface"
+      className="inline-flex overflow-hidden rounded-[7px] border border-line-strong bg-surface"
       onKeyDown={(event) => {
         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
         event.preventDefault();
@@ -69,12 +69,14 @@ function ScoreControl({
             tabIndex={selected || (value === 0 && n === 1) ? 0 : -1}
             onClick={() => onChange(n)}
             className={cn(
-              "num h-9 w-9 border-r border-line text-[12.5px] transition-colors last:border-r-0",
+              "num h-10 w-10 border-r border-line text-[13px] transition-colors last:border-r-0",
               selected
                 ? n <= 2
                   ? "bg-rust text-[#f8f3ee]"
-                  : "bg-ink text-[#f7f5ef]"
-                : "text-ink-soft hover:bg-[#f3eee3]",
+                  : n === 3
+                    ? "bg-ink text-[#f7f5ef]"
+                    : "bg-pine text-[#f4f2e8]"
+                : "text-ink-soft hover:bg-surface-2",
             )}
           >
             {n}
@@ -193,8 +195,8 @@ export function ReviewComposer({
   return (
     <div className="grid items-start gap-6 wide:grid-cols-[minmax(0,1fr)_306px]">
       <div className="card overflow-hidden">
-        <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
-          <h2 className="text-[13px] font-medium text-ink">Scores</h2>
+        <div className="flex items-center justify-between border-b border-line bg-surface-2/60 px-5 py-3">
+          <h2 className="section-title">Scores</h2>
           <div className="flex items-center gap-2">
             <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">Average</span>
             <span className="num text-[14px] font-medium text-ink">{average.toFixed(1)}</span>
@@ -206,8 +208,21 @@ export function ReviewComposer({
           <div key={dimension.key} className="border-b border-line/70 px-5 py-4 last:border-b-0">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0 max-w-[36ch]">
-                <div className="text-[13px] font-medium text-ink">{dimension.label}</div>
-                <p className="mt-0.5 text-[11px] leading-snug text-muted">{dimension.hint}</p>
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "h-[6px] w-[6px] rounded-[1px]",
+                      dimension.key === "output"
+                        ? "bg-graphite"
+                        : dimension.key === "attendance"
+                          ? "bg-amber"
+                          : "bg-pine",
+                    )}
+                  />
+                  <div className="text-[13px] font-medium text-ink">{dimension.label}</div>
+                </div>
+                <p className="mt-1 text-[11px] leading-snug text-muted">{dimension.hint}</p>
               </div>
               <ScoreControl
                 label={dimension.label}
@@ -215,21 +230,30 @@ export function ReviewComposer({
                 onChange={(next) => setScores((prev) => ({ ...prev, [dimension.key]: next }))}
               />
             </div>
-            <div className="mt-2.5 flex items-baseline gap-2 border-l-2 border-line pl-2.5">
-              <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted">
+            <div
+              className={cn(
+                "mt-3 flex items-baseline gap-2.5 rounded-[5px] border-l-2 py-1.5 pl-3 pr-2",
+                scores[dimension.key] <= 2
+                  ? "border-rust/70 bg-rust-soft/45"
+                  : scores[dimension.key] >= 4
+                    ? "border-pine/70 bg-pine-soft/50"
+                    : "border-line-strong bg-surface-2/70",
+              )}
+            >
+              <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
                 {SCORE_WORDS[scores[dimension.key] - 1]}
               </span>
-              <span className="text-[11px] leading-snug text-ink-soft/85">
+              <span className="text-[11.5px] leading-snug text-ink-soft/90">
                 {dimension.rubric[scores[dimension.key]]}
               </span>
             </div>
           </div>
         ))}
 
-        <div className="border-t border-line px-5 py-3">
+        <div className="border-t border-line bg-surface-2/60 px-5 py-3">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-[13px] font-medium text-ink">Written comment</h2>
+              <h2 className="section-title">Written comment</h2>
               <p className="mt-0.5 text-[11px] text-muted">
                 Two or three sentences. Name the work, state one gap, set one target.
               </p>
@@ -393,10 +417,19 @@ export function ReviewComposer({
                   {((previous.output + previous.attendance + previous.teamwork) / 3).toFixed(1)}
                 </span>
                 <span className="num text-[10px] text-muted">/ 5</span>
-                <span className="ml-auto flex gap-2 font-mono text-[10px] text-muted">
-                  <span>O {previous.output}</span>
-                  <span>A {previous.attendance}</span>
-                  <span>T {previous.teamwork}</span>
+                <span className="ml-auto flex items-center gap-2.5 font-mono text-[10px] text-muted">
+                  <span className="inline-flex items-center gap-1">
+                    <span aria-hidden="true" className="h-[5px] w-[5px] rounded-[1px] bg-graphite" />
+                    {previous.output}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span aria-hidden="true" className="h-[5px] w-[5px] rounded-[1px] bg-amber" />
+                    {previous.attendance}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span aria-hidden="true" className="h-[5px] w-[5px] rounded-[1px] bg-pine" />
+                    {previous.teamwork}
+                  </span>
                 </span>
               </div>
               <p className="mt-2.5 font-serif text-[14px] italic leading-[1.55] text-ink-soft">

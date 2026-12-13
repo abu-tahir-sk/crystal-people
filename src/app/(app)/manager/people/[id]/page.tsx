@@ -84,7 +84,7 @@ export default async function PersonPage({
       </header>
 
       <div className="card mb-6 overflow-hidden">
-        <div className="grid grid-cols-2 gap-px bg-line md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px bg-line wide:grid-cols-4">
           <div className="bg-surface">
             <Stat
               label="Latest score"

@@ -42,7 +42,7 @@ export function LoginForm() {
         <div className="space-y-2">
           <label htmlFor="password" className="flex items-baseline justify-between text-[12px] font-medium text-ink">
             Password
-            <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted/80">Shared in the brief</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted/80">Demo password</span>
           </label>
           <input
             id="password"

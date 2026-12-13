@@ -168,7 +168,7 @@ export default async function ManagerOverview() {
       />
 
       <div className="card mb-7 overflow-hidden">
-        <div className="grid grid-cols-2 gap-px bg-line md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px bg-line wide:grid-cols-4">
           <div className="bg-surface">
             <Stat
               label="Reviews filed"

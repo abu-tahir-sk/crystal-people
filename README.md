@@ -1,5 +1,7 @@
 # Crystal People
 
+Live site: https://crystal-people-seven.vercel.app/
+
 A small performance-review tool for Crystal Group. A manager scores three dimensions and writes one comment per person per month; the employee reads the same review in a timeline. AI drafts, audits and summarises — it never scores.
 
 Built as a hiring assignment prototype: Next.js 15 (App Router), React 19, Tailwind v4, Supabase for storage, one OpenAI-compatible endpoint for the AI.
@@ -13,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. Nothing else is required — with no environment variables the app runs against an in-memory store seeded with 20 people and four months of reviews, and the AI features fall back to a deterministic rules engine. Both are labelled in the UI so a demo is never mistaken for production.
+Open <http://localhost:3000>. Nothing else is required — with no environment variables the app runs against an in-memory store seeded with 20 people and four months of reviews. AI features call real models through free keyless endpoints, and fall back to a deterministic rules engine if every endpoint is unreachable. Both are labelled in the UI so a demo is never mistaken for production.
 
 ### Accounts
 
@@ -71,7 +73,7 @@ reviews(id, employee_id, period, output_quality, attendance, teamwork,
 ```ini
 NEXT_PUBLIC_SUPABASE_URL=https://<project>.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=<service role key>
-AI_API_KEY=<key>            # optional, see below
+AI_API_KEY=<key>            # optional; a free keyless provider is used by default
 SESSION_SECRET=<any long random string>
 ```
 
@@ -100,11 +102,11 @@ Three deliberate choices:
 
 **The audit is a separate call with a single job.** Asking one prompt to both draft and judge produces a model that agrees with itself. The audit receives only the scores and the comment, and returns a verdict with a quote; it never sees the draft it might otherwise defend.
 
-Provider details: any OpenAI-compatible base URL. Defaults to Groq with `llama-3.3-70b-versatile` because it is free, fast and good enough for short structured writing. JSON mode, a 22-second timeout, a fifteen-minute in-memory cache, and a 40-requests-per-five-minutes limiter per session. Responses carry a footer naming the model and the latency.
+Provider details: any OpenAI-compatible base URL. With `AI_API_KEY` set, the app uses that provider (Groq's `llama-3.3-70b-versatile` is a good free default). With no key, drafting and the employee summary go to Pollinations first for prose quality (one new reply every 45 seconds per IP), while the consistency audit and snapshot questions go to apiaifree first for speed (10,000 a day). Splitting by intent means a draft and its audit do not compete for the same quota. OVHcloud's anonymous models are a last resort; if everything fails, the rules engine answers. JSON mode, per-attempt timeouts, a fifty-second ceiling for the whole chain, a fifteen-minute cache for live results, and a 40-requests-per-five-minutes limiter per session. Failures are never cached, so a retry can recover; the footer names the model that actually answered and the latency.
 
-### With no key
+### If the model is unavailable
 
-Every intent has a deterministic fallback in `src/lib/ai-fallback.ts`: sentences assembled from the rubric and the actual comment text, keyword-derived flags, and the pre-computed snapshot. The footer then reads "Local rules engine". This is not a stub — the point is that a grader who runs the app without a key should still be able to judge the product, and the AI failure mode should degrade into something honest rather than something broken.
+Every intent has a deterministic fallback in `src/lib/ai-fallback.ts`: sentences assembled from the rubric and the actual comment text, keyword-derived flags, and the pre-computed snapshot. The footer then reads "Local rules engine", and the reason is logged on the server. Set `AI_DISABLE=1` to use this path deliberately. It is not a stub: the point is that a demo should degrade into something honest rather than something broken.
 
 ---
 

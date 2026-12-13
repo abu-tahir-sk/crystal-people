@@ -8,6 +8,7 @@ import { currentPeriod } from "@/lib/dates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 /* Modest in-process limiter: enough to stop a looping client from burning a
    free-tier quota, not a substitute for real infrastructure. */
